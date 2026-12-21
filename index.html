@@ -21,7 +21,7 @@
       background-color: var(--bg-color);
       color: var(--text-color);
       padding-top: 8px;
-      padding-bottom: 245px;
+      padding-bottom: 270px;
       user-select: none;
       font-size: 20px;
       font-weight: 800;
@@ -146,40 +146,54 @@
       width: 100%;
       background: #ffffff;
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
-      padding: 10px 12px 12px;
+      padding: 9px 10px 11px;
       z-index: 100;
       border-top: 2.5px solid #c7b8b0;
     }
     .footer-content { width: 100%; max-width: 720px; margin: 0 auto; min-width: 0; }
-    .total-row {
+    .footer-quick-bills {
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      font-size: 1.25rem;
-      margin-bottom: 6px;
+      gap: 5px;
+      margin-bottom: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .footer-quick-bills::-webkit-scrollbar { display: none; }
+    .footer-quick-btn {
+      flex: 1 0 auto;
+      min-width: 44px;
+      height: 38px;
+      padding: 0 6px;
+      border: 2px solid var(--primary-color);
+      border-radius: 8px;
+      background: #fff8f2;
+      color: var(--primary-color);
+      font-size: 0.92rem;
       font-weight: 900;
       white-space: nowrap;
+      cursor: pointer;
     }
-    .total-amount { color: #b91c1c; font-size: 1.58rem; font-weight: 900; }
+    .footer-quick-btn:active { background: #f3e2d4; }
     .cash-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 8px;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 900;
       min-width: 0;
+      white-space: nowrap;
     }
     .cash-trigger {
       display: inline-flex;
       align-items: center;
       justify-content: flex-end;
-      min-width: 112px;
-      height: 46px;
-      padding: 0 12px;
-      font-size: 1.32rem;
+      min-width: 96px;
+      height: 44px;
+      padding: 0 10px;
+      font-size: 1.25rem;
       font-weight: 900;
       border-radius: 9px;
       border: 2.5px solid var(--primary-color);
@@ -187,22 +201,22 @@
       color: #000000;
       cursor: pointer;
     }
-    .change-text { color: var(--fresh-color); font-size: 1.35rem; font-weight: 900; white-space: nowrap; }
+    .total-amount { color: #b91c1c; font-size: 1.38rem; font-weight: 900; }
+    .change-text { color: var(--fresh-color); font-size: 1.28rem; font-weight: 900; white-space: nowrap; }
     .btn-group { display: flex; gap: 10px; min-width: 0; }
     .btn {
       flex: 1 1 0;
       min-width: 0;
-      height: 52px;
+      height: 50px;
       border: none;
       border-radius: 10px;
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 900;
       cursor: pointer;
     }
     .btn-clear { background-color: #64748b; color: #ffffff; }
     .btn-checkout { background-color: var(--fresh-color); color: #ffffff; }
 
-    /* 自訂大字數字鍵盤（完全不觸發瀏覽器放大） */
     .keypad-overlay {
       position: fixed;
       inset: 0;
@@ -235,16 +249,16 @@
     .quick-bills {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 10px;
     }
     .quick-btn {
-      height: 46px;
+      height: 44px;
       border: 2px solid #8b4513;
       border-radius: 10px;
       background: #fff8f2;
       color: #8b4513;
-      font-size: 1.15rem;
+      font-size: 1rem;
       font-weight: 900;
       cursor: pointer;
     }
@@ -306,14 +320,19 @@
 
   <div class="footer-bar">
     <div class="footer-content">
-      <div class="total-row">
-        <span>總數：<span id="total-qty" style="color:#b91c1c; font-size:1.5rem;">0</span> 顆</span>
-        <span>應收：<span id="total-price" class="total-amount">$0</span></span>
+      <div class="footer-quick-bills" aria-label="快速加金額">
+        <button type="button" class="footer-quick-btn" onclick="quickAddCash(1)">+1</button>
+        <button type="button" class="footer-quick-btn" onclick="quickAddCash(5)">+5</button>
+        <button type="button" class="footer-quick-btn" onclick="quickAddCash(10)">+10</button>
+        <button type="button" class="footer-quick-btn" onclick="quickAddCash(50)">+50</button>
+        <button type="button" class="footer-quick-btn" onclick="quickAddCash(100)">+100</button>
+        <button type="button" class="footer-quick-btn" onclick="quickAddCash(500)">+500</button>
+        <button type="button" class="footer-quick-btn" onclick="quickAddCash(1000)">+1000</button>
       </div>
       <div class="cash-row">
-        <span>實收：</span>
-        <button type="button" id="cash-trigger" class="cash-trigger" onclick="openKeypad()">$0</button>
-        <span>找零：<span id="change-amount" class="change-text">$0</span></span>
+        <span>實收 <button type="button" id="cash-trigger" class="cash-trigger" onclick="openKeypad()">$0</button></span>
+        <span>應收 <span id="total-price" class="total-amount">$0</span></span>
+        <span>找零 <span id="change-amount" class="change-text">$0</span></span>
       </div>
       <div class="btn-group">
         <button type="button" class="btn btn-clear" onclick="resetForm()">清空</button>
@@ -330,6 +349,10 @@
       </div>
       <div class="quick-bills">
         <button type="button" class="quick-btn" onclick="setExactCash()">剛剛好</button>
+        <button type="button" class="quick-btn" onclick="addCash(1)">+1</button>
+        <button type="button" class="quick-btn" onclick="addCash(5)">+5</button>
+        <button type="button" class="quick-btn" onclick="addCash(10)">+10</button>
+        <button type="button" class="quick-btn" onclick="addCash(50)">+50</button>
         <button type="button" class="quick-btn" onclick="addCash(100)">+100</button>
         <button type="button" class="quick-btn" onclick="addCash(500)">+500</button>
         <button type="button" class="quick-btn" onclick="addCash(1000)">+1000</button>
@@ -374,6 +397,12 @@
       { id: 'item13', name: '肉包', freshPrice: 28, clearancePrice: 26 }
     ];
 
+    const qtyChoices = [
+      0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+      15, 20, 25, 30, 35, 40, 45, 50, 55,
+      60, 65, 70, 75, 80, 85, 90, 95, 100
+    ];
+
     const state = {};
     items.forEach(item => { state[item.id] = { fresh: 0, clearance: 0 }; });
     let selectedGifts = [];
@@ -389,16 +418,23 @@
       toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 1800);
     }
 
+    function getTotalQty() {
+      return items.reduce((sum, item) => sum + state[item.id].fresh + state[item.id].clearance, 0);
+    }
+
     function getTotalPrice() {
       return items.reduce((sum, item) =>
         sum + (state[item.id].fresh * item.freshPrice) + (state[item.id].clearance * item.clearancePrice), 0);
     }
 
+    function buildQtyOptions(currentVal) {
+      const list = qtyChoices.includes(currentVal) ? qtyChoices : [currentVal, ...qtyChoices];
+      return list.map(n => `<option value="${n}" ${n === currentVal ? 'selected' : ''}>${n}</option>`).join('');
+    }
+
     function renderMenu() {
       const container = document.getElementById('menu-container');
       container.innerHTML = '';
-      let numOptions = '';
-      for (let i = 0; i <= 30; i++) { numOptions += `<option value="${i}">${i}</option>`; }
 
       items.forEach(item => {
         const card = document.createElement('div');
@@ -412,17 +448,15 @@
             <div class="card-selectors">
               <div class="selector-col">
                 <span class="selector-label label-fresh">今$${item.freshPrice}</span>
-                <select class="qty-select" id="fresh-${item.id}" onchange="updateQty('${item.id}', 'fresh', this.value)">${numOptions}</select>
+                <select class="qty-select" id="fresh-${item.id}" onchange="updateQty('${item.id}', 'fresh', this.value)">${buildQtyOptions(state[item.id].fresh)}</select>
               </div>
               <div class="selector-col">
                 <span class="selector-label label-clearance">昨$${item.clearancePrice}</span>
-                <select class="qty-select" id="clearance-${item.id}" onchange="updateQty('${item.id}', 'clearance', this.value)">${numOptions}</select>
+                <select class="qty-select" id="clearance-${item.id}" onchange="updateQty('${item.id}', 'clearance', this.value)">${buildQtyOptions(state[item.id].clearance)}</select>
               </div>
             </div>
           </div>`;
         container.appendChild(card);
-        document.getElementById(`fresh-${item.id}`).value = state[item.id].fresh;
-        document.getElementById(`clearance-${item.id}`).value = state[item.id].clearance;
       });
     }
 
@@ -452,16 +486,13 @@
     }
 
     function calculateTotal() {
-      let totalQty = 0;
       items.forEach(item => {
         const freshQty = state[item.id].fresh;
         const clearanceQty = state[item.id].clearance;
         const subtotal = (freshQty * item.freshPrice) + (clearanceQty * item.clearancePrice);
         document.getElementById(`subtext-${item.id}`).innerText = `$${subtotal}`;
-        totalQty += (freshQty + clearanceQty);
       });
       const totalPrice = getTotalPrice();
-      document.getElementById('total-qty').innerText = totalQty;
       document.getElementById('total-price').innerText = `$${totalPrice}`;
       const quotas = buildGiftQuotas();
       updateGiftSection(quotas);
@@ -556,6 +587,11 @@
       }
     }
 
+    function quickAddCash(val) {
+      cashAmount = Math.min(cashAmount + val, 999999);
+      calculateChange();
+    }
+
     function openKeypad() {
       draftCash = cashAmount > 0 ? String(cashAmount) : '';
       updateKeypadDisplay();
@@ -604,7 +640,7 @@
     }
 
     function completeOrder() {
-      if (parseInt(document.getElementById('total-qty').innerText, 10) === 0) {
+      if (getTotalQty() === 0) {
         showToast('尚未選擇任何商品！');
         return;
       }
