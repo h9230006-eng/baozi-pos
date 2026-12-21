@@ -13,26 +13,28 @@
       --fresh-color: #14532d;
       --clearance-color: #9a3412;
       --subtotal-color: #0c3c8a;
-      --item-name-size: clamp(1.4rem, 5.4vw, 1.7rem);
+      --item-name-size: clamp(1.35rem, 5.2vw, 1.65rem);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
+    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
     body {
       background-color: var(--bg-color);
       color: var(--text-color);
       padding-top: 8px;
-      padding-bottom: 255px;
+      padding-bottom: 245px;
       user-select: none;
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
-      line-height: 1.38;
+      line-height: 1.35;
+      -webkit-text-size-adjust: 100%;
     }
-    .container { max-width: 720px; margin: 0 auto; padding: 10px; }
+    .container { width: 100%; max-width: 720px; margin: 0 auto; padding: 8px; }
 
-    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
     .item-card {
       background: var(--card-bg);
       border-radius: 12px;
-      padding: 11px 10px 13px;
+      padding: 10px 8px 12px;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
       display: flex;
       flex-direction: column;
@@ -56,21 +58,21 @@
       text-overflow: ellipsis;
     }
     .item-subtotal {
-      font-size: clamp(1.15rem, 4.4vw, 1.4rem);
+      font-size: clamp(1.1rem, 4.2vw, 1.35rem);
       font-weight: 900;
       color: var(--subtotal-color);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .card-selectors { display: flex; gap: 6px; align-items: stretch; }
-    .selector-col { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .selector-label { font-size: clamp(1.12rem, 4.2vw, 1.32rem); font-weight: 900; text-align: center; white-space: nowrap; }
+    .card-selectors { display: flex; gap: 6px; align-items: stretch; min-width: 0; }
+    .selector-col { flex: 1 1 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .selector-label { font-size: clamp(1.05rem, 4vw, 1.28rem); font-weight: 900; text-align: center; white-space: nowrap; }
     .label-fresh { color: var(--fresh-color); }
     .label-clearance { color: var(--clearance-color); }
     select.qty-select {
-      font-size: 1.45rem;
-      height: 54px;
+      font-size: 1.35rem;
+      height: 52px;
       padding: 4px 2px;
       border-radius: 9px;
       border: 2px solid #757575;
@@ -88,16 +90,16 @@
       padding: 14px;
       margin-bottom: 14px;
     }
-    .gift-title { color: var(--fresh-color); font-weight: 900; font-size: 1.42rem; margin-bottom: 10px; }
+    .gift-title { color: var(--fresh-color); font-weight: 900; font-size: 1.38rem; margin-bottom: 10px; }
     .gift-row { margin-top: 10px; display: flex; flex-direction: column; gap: 5px; }
-    .gift-row label { font-size: 1.22rem; color: var(--fresh-color); font-weight: 900; }
+    .gift-row label { font-size: 1.18rem; color: var(--fresh-color); font-weight: 900; }
     .gift-row select {
       width: 100%;
-      height: 54px;
+      height: 52px;
       padding: 6px 10px;
       border-radius: 9px;
       border: 2px solid var(--fresh-color);
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       background: #ffffff;
       font-weight: 900;
       color: var(--fresh-color);
@@ -112,7 +114,7 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
     }
     .summary-title {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 900;
       color: var(--primary-color);
       border-bottom: 2.5px solid #e0d6cf;
@@ -141,55 +143,129 @@
       bottom: 0;
       left: 0;
       right: 0;
+      width: 100%;
       background: #ffffff;
       box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
-      padding: 12px 14px 14px;
+      padding: 10px 12px 12px;
       z-index: 100;
       border-top: 2.5px solid #c7b8b0;
     }
-    .footer-content { max-width: 720px; margin: 0 auto; }
+    .footer-content { width: 100%; max-width: 720px; margin: 0 auto; min-width: 0; }
     .total-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: 1.36rem;
-      margin-bottom: 7px;
+      gap: 8px;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
       font-weight: 900;
+      white-space: nowrap;
     }
-    .total-amount { color: #b91c1c; font-size: 1.85rem; font-weight: 900; }
+    .total-amount { color: #b91c1c; font-size: 1.58rem; font-weight: 900; }
     .cash-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 9px;
-      font-size: 1.25rem;
+      margin-bottom: 8px;
+      font-size: 1.15rem;
       font-weight: 900;
+      min-width: 0;
     }
-    .cash-input {
-      width: 122px;
-      height: 48px;
-      padding: 4px 8px;
-      font-size: 1.4rem;
+    .cash-trigger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 112px;
+      height: 46px;
+      padding: 0 12px;
+      font-size: 1.32rem;
       font-weight: 900;
       border-radius: 9px;
-      border: 2px solid #616161;
-      text-align: right;
+      border: 2.5px solid var(--primary-color);
+      background: #fff8f2;
       color: #000000;
+      cursor: pointer;
     }
-    .change-text { color: var(--fresh-color); font-size: 1.55rem; font-weight: 900; }
-    .btn-group { display: flex; gap: 10px; }
+    .change-text { color: var(--fresh-color); font-size: 1.35rem; font-weight: 900; white-space: nowrap; }
+    .btn-group { display: flex; gap: 10px; min-width: 0; }
     .btn {
-      flex: 1;
-      height: 54px;
+      flex: 1 1 0;
+      min-width: 0;
+      height: 52px;
       border: none;
       border-radius: 10px;
-      font-size: 1.4rem;
+      font-size: 1.32rem;
       font-weight: 900;
       cursor: pointer;
     }
     .btn-clear { background-color: #64748b; color: #ffffff; }
     .btn-checkout { background-color: var(--fresh-color); color: #ffffff; }
+
+    /* 自訂大字數字鍵盤（完全不觸發瀏覽器放大） */
+    .keypad-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 2000;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .keypad-sheet {
+      width: 100%;
+      max-width: 600px;
+      background: #ffffff;
+      border-radius: 18px 18px 0 0;
+      padding: 14px 12px 18px;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.3);
+    }
+    .keypad-display {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f4f1ec;
+      border: 2.5px solid var(--primary-color);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      font-size: 1.45rem;
+      font-weight: 900;
+    }
+    .quick-bills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .quick-btn {
+      height: 46px;
+      border: 2px solid #8b4513;
+      border-radius: 10px;
+      background: #fff8f2;
+      color: #8b4513;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .key-btn {
+      height: 58px;
+      border: 2px solid #c7b8b0;
+      border-radius: 12px;
+      background: #fafafa;
+      color: #111111;
+      font-size: 1.65rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .key-btn:active { background: #e6dfd9; }
+    .keypad-actions { display: flex; gap: 10px; }
 
     .toast-modal {
       position: fixed;
@@ -227,23 +303,60 @@
       </ul>
     </div>
   </div>
+
   <div class="footer-bar">
     <div class="footer-content">
       <div class="total-row">
-        <span>總數：<span id="total-qty" style="color:#b91c1c; font-size:1.65rem;">0</span> 顆</span>
+        <span>總數：<span id="total-qty" style="color:#b91c1c; font-size:1.5rem;">0</span> 顆</span>
         <span>應收：<span id="total-price" class="total-amount">$0</span></span>
       </div>
       <div class="cash-row">
-        <label>實收：$ <input type="number" inputmode="numeric" id="cash-input" class="cash-input" placeholder="0" oninput="calculateChange()"></label>
+        <span>實收：</span>
+        <button type="button" id="cash-trigger" class="cash-trigger" onclick="openKeypad()">$0</button>
         <span>找零：<span id="change-amount" class="change-text">$0</span></span>
       </div>
       <div class="btn-group">
-        <button class="btn btn-clear" onclick="resetForm()">清空</button>
-        <button class="btn btn-checkout" onclick="completeOrder()">結帳</button>
+        <button type="button" class="btn btn-clear" onclick="resetForm()">清空</button>
+        <button type="button" class="btn btn-checkout" onclick="completeOrder()">結帳</button>
       </div>
     </div>
   </div>
+
+  <div id="keypad-overlay" class="keypad-overlay" onclick="if(event.target === this) closeKeypad()">
+    <div class="keypad-sheet">
+      <div class="keypad-display">
+        <span>實收：<span id="keypad-value">$0</span></span>
+        <span id="keypad-change" style="color:#14532d;">找零 $0</span>
+      </div>
+      <div class="quick-bills">
+        <button type="button" class="quick-btn" onclick="setExactCash()">剛剛好</button>
+        <button type="button" class="quick-btn" onclick="addCash(100)">+100</button>
+        <button type="button" class="quick-btn" onclick="addCash(500)">+500</button>
+        <button type="button" class="quick-btn" onclick="addCash(1000)">+1000</button>
+      </div>
+      <div class="keypad-grid">
+        <button type="button" class="key-btn" onclick="pressDigit('1')">1</button>
+        <button type="button" class="key-btn" onclick="pressDigit('2')">2</button>
+        <button type="button" class="key-btn" onclick="pressDigit('3')">3</button>
+        <button type="button" class="key-btn" onclick="pressDigit('4')">4</button>
+        <button type="button" class="key-btn" onclick="pressDigit('5')">5</button>
+        <button type="button" class="key-btn" onclick="pressDigit('6')">6</button>
+        <button type="button" class="key-btn" onclick="pressDigit('7')">7</button>
+        <button type="button" class="key-btn" onclick="pressDigit('8')">8</button>
+        <button type="button" class="key-btn" onclick="pressDigit('9')">9</button>
+        <button type="button" class="key-btn" onclick="clearCash()">重填</button>
+        <button type="button" class="key-btn" onclick="pressDigit('0')">0</button>
+        <button type="button" class="key-btn" onclick="backspaceCash()">⌫</button>
+      </div>
+      <div class="keypad-actions">
+        <button type="button" class="btn btn-clear" onclick="closeKeypad()">取消</button>
+        <button type="button" class="btn btn-checkout" onclick="confirmKeypad()">確定</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast-modal" class="toast-modal"></div>
+
   <script>
     const items = [
       { id: 'item1', name: '原味', freshPrice: 17, clearancePrice: 15 },
@@ -264,6 +377,8 @@
     const state = {};
     items.forEach(item => { state[item.id] = { fresh: 0, clearance: 0 }; });
     let selectedGifts = [];
+    let cashAmount = 0;
+    let draftCash = '';
     let toastTimer = null;
 
     function showToast(msg) {
@@ -272,6 +387,11 @@
       toast.style.display = 'block';
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 1800);
+    }
+
+    function getTotalPrice() {
+      return items.reduce((sum, item) =>
+        sum + (state[item.id].fresh * item.freshPrice) + (state[item.id].clearance * item.clearancePrice), 0);
     }
 
     function renderMenu() {
@@ -292,19 +412,14 @@
             <div class="card-selectors">
               <div class="selector-col">
                 <span class="selector-label label-fresh">今$${item.freshPrice}</span>
-                <select class="qty-select" id="fresh-${item.id}" onchange="updateQty('${item.id}', 'fresh', this.value)">
-                  ${numOptions}
-                </select>
+                <select class="qty-select" id="fresh-${item.id}" onchange="updateQty('${item.id}', 'fresh', this.value)">${numOptions}</select>
               </div>
               <div class="selector-col">
                 <span class="selector-label label-clearance">昨$${item.clearancePrice}</span>
-                <select class="qty-select" id="clearance-${item.id}" onchange="updateQty('${item.id}', 'clearance', this.value)">
-                  ${numOptions}
-                </select>
+                <select class="qty-select" id="clearance-${item.id}" onchange="updateQty('${item.id}', 'clearance', this.value)">${numOptions}</select>
               </div>
             </div>
-          </div>
-        `;
+          </div>`;
         container.appendChild(card);
         document.getElementById(`fresh-${item.id}`).value = state[item.id].fresh;
         document.getElementById(`clearance-${item.id}`).value = state[item.id].clearance;
@@ -319,22 +434,13 @@
     function buildGiftQuotas() {
       const quotas = [];
       const remainderItems = [];
-
-      // 1. 單品項滿 10 顆先取得該品項贈品額度（不被其他零頭拉低）
       items.forEach(item => {
         const count = state[item.id].fresh + state[item.id].clearance;
         const singleGroups = Math.floor(count / 10);
         const rem = count % 10;
-
-        for (let g = 0; g < singleGroups; g++) {
-          quotas.push({ maxPrice: item.freshPrice, preferredId: item.id });
-        }
-        for (let i = 0; i < rem; i++) {
-          remainderItems.push({ id: item.id, name: item.name, price: item.freshPrice });
-        }
+        for (let g = 0; g < singleGroups; g++) quotas.push({ maxPrice: item.freshPrice, preferredId: item.id });
+        for (let i = 0; i < rem; i++) remainderItems.push({ id: item.id, name: item.name, price: item.freshPrice });
       });
-
-      // 2. 剩餘零頭再每 10 顆一組算最低價
       const remGroups = Math.floor(remainderItems.length / 10);
       for (let g = 0; g < remGroups; g++) {
         const chunk = remainderItems.slice(g * 10, (g + 1) * 10);
@@ -342,20 +448,19 @@
         const defaultItem = items.find(it => it.freshPrice <= minPrice) || items[0];
         quotas.push({ maxPrice: minPrice, preferredId: defaultItem.id });
       }
-
       return quotas;
     }
 
     function calculateTotal() {
-      let totalQty = 0, totalPrice = 0;
+      let totalQty = 0;
       items.forEach(item => {
         const freshQty = state[item.id].fresh;
         const clearanceQty = state[item.id].clearance;
         const subtotal = (freshQty * item.freshPrice) + (clearanceQty * item.clearancePrice);
         document.getElementById(`subtext-${item.id}`).innerText = `$${subtotal}`;
         totalQty += (freshQty + clearanceQty);
-        totalPrice += subtotal;
       });
+      const totalPrice = getTotalPrice();
       document.getElementById('total-qty').innerText = totalQty;
       document.getElementById('total-price').innerText = `$${totalPrice}`;
       const quotas = buildGiftQuotas();
@@ -367,10 +472,9 @@
     function updateGiftSection(quotas) {
       const giftContainer = document.getElementById('gift-container');
       const giftSelects = document.getElementById('gift-selects');
-      const giftCount = quotas.length;
-      document.getElementById('gift-count').innerText = giftCount;
+      document.getElementById('gift-count').innerText = quotas.length;
 
-      if (giftCount > 0) {
+      if (quotas.length > 0) {
         giftContainer.style.display = 'block';
         selectedGifts = quotas.map((quota, i) => {
           const allowed = items.filter(item => item.freshPrice <= quota.maxPrice);
@@ -379,7 +483,6 @@
           if (prev && list.some(it => it.id === prev)) return prev;
           return list.some(it => it.id === quota.preferredId) ? quota.preferredId : list[0].id;
         });
-
         giftSelects.innerHTML = '';
         quotas.forEach((quota, i) => {
           const allowed = items.filter(item => item.freshPrice <= quota.maxPrice);
@@ -389,10 +492,7 @@
           ).join('');
           const div = document.createElement('div');
           div.className = 'gift-row';
-          div.innerHTML = `
-            <label>贈品 ${i + 1}（限 $${quota.maxPrice} 以下）：</label>
-            <select onchange="updateGiftSelection(${i}, this.value)">${options}</select>
-          `;
+          div.innerHTML = `<label>贈品 ${i + 1}（限 $${quota.maxPrice} 以下）：</label><select onchange="updateGiftSelection(${i}, this.value)">${options}</select>`;
           giftSelects.appendChild(div);
         });
       } else {
@@ -430,9 +530,7 @@
       if (giftCount > 0 && selectedGifts.length > 0) {
         selectedGifts.forEach((giftId, index) => {
           const giftItem = items.find(i => i.id === giftId);
-          if (giftItem) {
-            summaryList.innerHTML += `<li class="summary-item gift-tag"><span>🎁 贈${index + 1}：${giftItem.name}</span><span>免費</span></li>`;
-          }
+          if (giftItem) summaryList.innerHTML += `<li class="summary-item gift-tag"><span>🎁 贈${index + 1}：${giftItem.name}</span><span>免費</span></li>`;
         });
       }
 
@@ -445,14 +543,11 @@
     }
 
     function calculateChange() {
-      const cash = parseFloat(document.getElementById('cash-input').value) || 0;
-      let totalPrice = 0;
-      items.forEach(item => {
-        totalPrice += (state[item.id].fresh * item.freshPrice) + (state[item.id].clearance * item.clearancePrice);
-      });
-      const change = cash - totalPrice;
+      const totalPrice = getTotalPrice();
+      const change = cashAmount - totalPrice;
       const changeEl = document.getElementById('change-amount');
-      if (cash > 0) {
+      document.getElementById('cash-trigger').innerText = `$${cashAmount}`;
+      if (cashAmount > 0) {
         changeEl.innerText = change >= 0 ? `$${change}` : `差$${Math.abs(change)}`;
         changeEl.style.color = change >= 0 ? '#14532d' : '#b91c1c';
       } else {
@@ -461,9 +556,48 @@
       }
     }
 
+    function openKeypad() {
+      draftCash = cashAmount > 0 ? String(cashAmount) : '';
+      updateKeypadDisplay();
+      document.getElementById('keypad-overlay').style.display = 'flex';
+    }
+    function closeKeypad() { document.getElementById('keypad-overlay').style.display = 'none'; }
+    function pressDigit(d) {
+      if (draftCash.length >= 6) return;
+      draftCash = (draftCash === '0' ? '' : draftCash) + d;
+      updateKeypadDisplay();
+    }
+    function backspaceCash() { draftCash = draftCash.slice(0, -1); updateKeypadDisplay(); }
+    function clearCash() { draftCash = ''; updateKeypadDisplay(); }
+    function setExactCash() { draftCash = String(getTotalPrice()); updateKeypadDisplay(); }
+    function addCash(val) {
+      const next = (parseInt(draftCash, 10) || 0) + val;
+      draftCash = String(Math.min(next, 999999));
+      updateKeypadDisplay();
+    }
+    function updateKeypadDisplay() {
+      const val = parseInt(draftCash, 10) || 0;
+      const diff = val - getTotalPrice();
+      document.getElementById('keypad-value').innerText = `$${val}`;
+      const chEl = document.getElementById('keypad-change');
+      if (val > 0) {
+        chEl.innerText = diff >= 0 ? `找零 $${diff}` : `差 $${Math.abs(diff)}`;
+        chEl.style.color = diff >= 0 ? '#14532d' : '#b91c1c';
+      } else {
+        chEl.innerText = '找零 $0';
+        chEl.style.color = '#14532d';
+      }
+    }
+    function confirmKeypad() {
+      cashAmount = parseInt(draftCash, 10) || 0;
+      calculateChange();
+      closeKeypad();
+    }
+
     function resetForm() {
       items.forEach(item => { state[item.id] = { fresh: 0, clearance: 0 }; });
-      document.getElementById('cash-input').value = '';
+      cashAmount = 0;
+      draftCash = '';
       selectedGifts = [];
       renderMenu();
       calculateTotal();
