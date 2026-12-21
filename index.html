@@ -123,7 +123,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
+    }
+    .detail-count-badge {
+      font-size: clamp(1.22rem, 4.6vw, 1.48rem);
+      color: #111111;
+      font-weight: 900;
+      white-space: nowrap;
     }
     .summary-list { list-style: none; }
     .summary-item {
@@ -140,8 +147,8 @@
 
     .history-empty {
       text-align: center;
-      color: #555555;
-      font-size: 1.2rem;
+      color: #444444;
+      font-size: 1.3rem;
       font-weight: 900;
       padding: 16px 8px;
     }
@@ -377,7 +384,7 @@
     <div id="summary-card" class="summary-card">
       <div class="summary-title">
         <span>📋 購物明細核對</span>
-        <span id="detail-count-tag" style="font-size: 1.15rem; color: #333333; font-weight: 900;">尚未選購</span>
+        <span id="detail-count-tag" class="detail-count-badge">尚未選購</span>
       </div>
       <ul id="summary-list" class="summary-list">
         <li class="summary-item" style="color: #444444; justify-content: center;">請在上方選擇商品數量</li>
@@ -386,7 +393,7 @@
     <div id="history-card" class="history-card">
       <div class="summary-title">
         <span>🧾 已結帳紀錄</span>
-        <span id="history-count-tag" style="font-size: 1.15rem; color: #333333; font-weight: 900;">0 筆</span>
+        <span id="history-count-tag" class="detail-count-badge">0 筆</span>
       </div>
       <div id="history-list">
         <div class="history-empty">尚無已結帳紀錄</div>
