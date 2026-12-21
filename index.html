@@ -148,4 +148,347 @@
       padding: 9px 0;
       border-bottom: 1.5px dashed #cbbcb3;
       font-size: 1.38rem;
-      font-weight: 
+      font-weight: 900;
+      color: #111111;
+    }
+    .gift-tag { color: var(--fresh-color); font-weight: 900; }
+
+    .footer-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+      padding: 12px 14px 14px;
+      z-index: 100;
+      border-top: 2.5px solid #c7b8b0;
+    }
+    .footer-content { max-width: 720px; margin: 0 auto; }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 1.36rem;
+      margin-bottom: 7px;
+      font-weight: 900;
+    }
+    .total-amount { color: #b91c1c; font-size: 1.85rem; font-weight: 900; }
+    .cash-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+    .cash-input {
+      width: 122px;
+      height: 48px;
+      padding: 4px 8px;
+      font-size: 1.4rem;
+      font-weight: 900;
+      border-radius: 9px;
+      border: 2px solid #616161;
+      text-align: right;
+      color: #000000;
+    }
+    .change-text { color: var(--fresh-color); font-size: 1.55rem; font-weight: 900; }
+    .btn-group { display: flex; gap: 10px; }
+    .btn {
+      flex: 1;
+      height: 54px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.4rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .btn-clear { background-color: #64748b; color: #ffffff; }
+    .btn-checkout { background-color: var(--fresh-color); color: #ffffff; }
+
+    .toast-modal {
+      position: fixed;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(17, 17, 17, 0.96);
+      color: #ffffff;
+      padding: 20px 26px;
+      border-radius: 14px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      z-index: 9999;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      display: none;
+      max-width: 90vw;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🥟 包子饅頭 POS 收銀機</h1>
+    <div class="promo-banner">優惠：滿 10 顆送 1 顆（特大粗體版）</div>
+  </header>
+  <div class="container">
+    <div id="menu-container" class="menu-grid"></div>
+    <div id="gift-container" class="gift-container" style="display: none;">
+      <div class="gift-title">🎁 獲得 <span id="gift-count">0</span> 個免費贈品</div>
+      <div id="gift-selects"></div>
+    </div>
+    <div id="summary-card" class="summary-card">
+      <div class="summary-title">
+        <span>📋 購物明細核對</span>
+        <span id="detail-count-tag" style="font-size: 1.15rem; color: #333333; font-weight: 900;">尚未選購</span>
+      </div>
+      <ul id="summary-list" class="summary-list">
+        <li class="summary-item" style="color: #444444; justify-content: center;">請在上方選擇商品數量</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <div class="footer-content">
+      <div class="total-row">
+        <span>總數：<span id="total-qty" style="color:#b91c1c; font-size:1.65rem;">0</span> 顆</span>
+        <span>應收：<span id="total-price" class="total-amount">$0</span></span>
+      </div>
+      <div class="cash-row">
+        <label>實收：$ <input type="number" inputmode="numeric" id="cash-input" class="cash-input" placeholder="0" oninput="calculateChange()"></label>
+        <span>找零：<span id="change-amount" class="change-text">$0</span></span>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-clear" onclick="resetForm()">清空</button>
+        <button class="btn btn-checkout" onclick="completeOrder()">結帳</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast-modal" class="toast-modal"></div>
+  <script>
+    const items = [
+      { id: 'item1', name: '原味', freshPrice: 17, clearancePrice: 15 },
+      { id: 'item2', name: '無糖', freshPrice: 17, clearancePrice: 15 },
+      { id: 'item3', name: '黑糖', freshPrice: 20, clearancePrice: 18 },
+      { id: 'item4', name: '芋頭', freshPrice: 20, clearancePrice: 18 },
+      { id: 'item5', name: '牛奶', freshPrice: 20, clearancePrice: 18 },
+      { id: 'item6', name: '蔓越莓', freshPrice: 20, clearancePrice: 18 },
+      { id: 'item7', name: '桂圓', freshPrice: 22, clearancePrice: 20 },
+      { id: 'item8', name: '雜糧', freshPrice: 22, clearancePrice: 20 },
+      { id: 'item9', name: '芝麻包', freshPrice: 22, clearancePrice: 20 },
+      { id: 'item10', name: '豆沙包', freshPrice: 22, clearancePrice: 20 },
+      { id: 'item11', name: '起司捲', freshPrice: 24, clearancePrice: 22 },
+      { id: 'item12', name: '筍包', freshPrice: 25, clearancePrice: 23 },
+      { id: 'item13', name: '肉包', freshPrice: 28, clearancePrice: 26 }
+    ];
+
+    const state = {};
+    items.forEach(item => { state[item.id] = { fresh: 0, clearance: 0 }; });
+    let selectedGifts = [];
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-modal');
+      toast.innerText = msg;
+      toast.style.display = 'block';
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 1800);
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menu-container');
+      container.innerHTML = '';
+      let numOptions = '';
+      for (let i = 0; i <= 30; i++) { numOptions += `<option value="${i}">${i}</option>`; }
+
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="item-name" title="${item.name}">${item.name}</span>
+              <span class="item-subtotal" id="subtext-${item.id}">$0</span>
+            </div>
+            <div class="card-selectors">
+              <div class="selector-col">
+                <span class="selector-label label-fresh">今$${item.freshPrice}</span>
+                <select class="qty-select" id="fresh-${item.id}" onchange="updateQty('${item.id}', 'fresh', this.value)">
+                  ${numOptions}
+                </select>
+              </div>
+              <div class="selector-col">
+                <span class="selector-label label-clearance">昨$${item.clearancePrice}</span>
+                <select class="qty-select" id="clearance-${item.id}" onchange="updateQty('${item.id}', 'clearance', this.value)">
+                  ${numOptions}
+                </select>
+              </div>
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+        document.getElementById(`fresh-${item.id}`).value = state[item.id].fresh;
+        document.getElementById(`clearance-${item.id}`).value = state[item.id].clearance;
+      });
+    }
+
+    function updateQty(itemId, type, value) {
+      state[itemId][type] = parseInt(value, 10) || 0;
+      calculateTotal();
+    }
+
+    function calculateTotal() {
+      let totalQty = 0, totalPrice = 0;
+      items.forEach(item => {
+        const freshQty = state[item.id].fresh;
+        const clearanceQty = state[item.id].clearance;
+        const subtotal = (freshQty * item.freshPrice) + (clearanceQty * item.clearancePrice);
+        document.getElementById(`subtext-${item.id}`).innerText = `$${subtotal}`;
+        totalQty += (freshQty + clearanceQty);
+        totalPrice += subtotal;
+      });
+      document.getElementById('total-qty').innerText = totalQty;
+      document.getElementById('total-price').innerText = `$${totalPrice}`;
+      const giftCount = Math.floor(totalQty / 10);
+      updateGiftSection(giftCount);
+      updateSummaryDetail(giftCount);
+      calculateChange();
+    }
+
+    function updateGiftSection(giftCount) {
+      const giftContainer = document.getElementById('gift-container');
+      const giftSelects = document.getElementById('gift-selects');
+      document.getElementById('gift-count').innerText = giftCount;
+
+      if (giftCount > 0) {
+        giftContainer.style.display = 'block';
+        const allPurchasedItems = [];
+        items.forEach(item => {
+          const count = state[item.id].fresh + state[item.id].clearance;
+          for (let i = 0; i < count; i++) {
+            allPurchasedItems.push({ id: item.id, name: item.name, price: item.freshPrice });
+          }
+        });
+
+        const groupMaxPrices = [];
+        for (let g = 0; g < giftCount; g++) {
+          const chunk = allPurchasedItems.slice(g * 10, (g + 1) * 10);
+          groupMaxPrices.push(chunk.length > 0 ? Math.min(...chunk.map(i => i.price)) : 17);
+        }
+
+        if (selectedGifts.length < giftCount) {
+          for (let i = selectedGifts.length; i < giftCount; i++) {
+            const maxP = groupMaxPrices[i];
+            const defaultItem = items.find(it => it.freshPrice <= maxP) || items[0];
+            selectedGifts.push(defaultItem.id);
+          }
+        } else if (selectedGifts.length > giftCount) {
+          selectedGifts = selectedGifts.slice(0, giftCount);
+        }
+
+        giftSelects.innerHTML = '';
+        for (let i = 0; i < giftCount; i++) {
+          const maxPrice = groupMaxPrices[i];
+          let allowedItems = items.filter(item => item.freshPrice <= maxPrice);
+          if (allowedItems.length === 0) allowedItems = items;
+          if (!allowedItems.some(it => it.id === selectedGifts[i])) {
+            selectedGifts[i] = allowedItems[0].id;
+          }
+          const options = allowedItems.map(item =>
+            `<option value="${item.id}" ${selectedGifts[i] === item.id ? 'selected' : ''}>${item.name} ($${item.freshPrice})</option>`
+          ).join('');
+          const div = document.createElement('div');
+          div.className = 'gift-row';
+          div.innerHTML = `
+            <label>贈品 ${i + 1}（限 $${maxPrice} 以下）：</label>
+            <select onchange="updateGiftSelection(${i}, this.value)">${options}</select>
+          `;
+          giftSelects.appendChild(div);
+        }
+      } else {
+        giftContainer.style.display = 'none';
+        selectedGifts = [];
+      }
+    }
+
+    function updateGiftSelection(index, itemId) {
+      selectedGifts[index] = itemId;
+      updateSummaryDetail(selectedGifts.length);
+    }
+
+    function updateSummaryDetail(giftCount) {
+      const summaryList = document.getElementById('summary-list');
+      const detailCountTag = document.getElementById('detail-count-tag');
+      summaryList.innerHTML = '';
+      let hasItems = false, totalItemCount = 0;
+
+      items.forEach(item => {
+        const freshQty = state[item.id].fresh;
+        const clearanceQty = state[item.id].clearance;
+        if (freshQty > 0) {
+          hasItems = true;
+          totalItemCount += freshQty;
+          summaryList.innerHTML += `<li class="summary-item"><span>${item.name}（今）× ${freshQty}</span><span>$${freshQty * item.freshPrice}</span></li>`;
+        }
+        if (clearanceQty > 0) {
+          hasItems = true;
+          totalItemCount += clearanceQty;
+          summaryList.innerHTML += `<li class="summary-item" style="color: #9a3412;"><span>${item.name}（昨）× ${clearanceQty}</span><span>$${clearanceQty * item.clearancePrice}</span></li>`;
+        }
+      });
+
+      if (giftCount > 0 && selectedGifts.length > 0) {
+        selectedGifts.forEach((giftId, index) => {
+          const giftItem = items.find(i => i.id === giftId);
+          if (giftItem) {
+            summaryList.innerHTML += `<li class="summary-item gift-tag"><span>🎁 贈${index + 1}：${giftItem.name}</span><span>免費</span></li>`;
+          }
+        });
+      }
+
+      if (!hasItems) {
+        summaryList.innerHTML = '<li class="summary-item" style="color: #444444; justify-content: center;">請在上方選擇商品數量</li>';
+        detailCountTag.innerText = '尚未選購';
+      } else {
+        detailCountTag.innerText = `共${totalItemCount}顆＋贈${giftCount}`;
+      }
+    }
+
+    function calculateChange() {
+      const cash = parseFloat(document.getElementById('cash-input').value) || 0;
+      let totalPrice = 0;
+      items.forEach(item => {
+        totalPrice += (state[item.id].fresh * item.freshPrice) + (state[item.id].clearance * item.clearancePrice);
+      });
+      const change = cash - totalPrice;
+      const changeEl = document.getElementById('change-amount');
+      if (cash > 0) {
+        changeEl.innerText = change >= 0 ? `$${change}` : `差$${Math.abs(change)}`;
+        changeEl.style.color = change >= 0 ? '#14532d' : '#b91c1c';
+      } else {
+        changeEl.innerText = '$0';
+        changeEl.style.color = '#14532d';
+      }
+    }
+
+    function resetForm() {
+      items.forEach(item => { state[item.id] = { fresh: 0, clearance: 0 }; });
+      document.getElementById('cash-input').value = '';
+      selectedGifts = [];
+      renderMenu();
+      calculateTotal();
+    }
+
+    function completeOrder() {
+      if (parseInt(document.getElementById('total-qty').innerText, 10) === 0) {
+        showToast('尚未選擇任何商品！');
+        return;
+      }
+      showToast('訂單完成！清空畫面準備下一筆交易。');
+      resetForm();
+    }
+
+    renderMenu();
+  </script>
+</body>
+</html>
