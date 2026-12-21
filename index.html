@@ -21,7 +21,7 @@
       background-color: var(--bg-color);
       color: var(--text-color);
       padding-top: 8px;
-      padding-bottom: 315px;
+      padding-bottom: 395px;
       user-select: none;
       font-size: 20px;
       font-weight: 800;
@@ -253,12 +253,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 8px;
-      font-size: 1.12rem;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      margin-bottom: 10px;
+      font-size: 1.15rem;
       font-weight: 900;
       min-width: 0;
-      white-space: nowrap;
     }
     .cash-trigger {
       display: inline-flex;
@@ -275,8 +275,19 @@
       color: #000000;
       cursor: pointer;
     }
-    .total-amount { color: #b91c1c; font-size: 1.38rem; font-weight: 900; }
-    .change-text { color: var(--fresh-color); font-size: 1.28rem; font-weight: 900; white-space: nowrap; }
+    .due-box {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      line-height: 1;
+    }
+    .total-amount {
+      color: #b91c1c;
+      font-size: clamp(2.6rem, 11vw, 4.14rem);
+      font-weight: 900;
+      line-height: 1;
+    }
+    .change-text { color: var(--fresh-color); font-size: 1.35rem; font-weight: 900; white-space: nowrap; }
     .btn-group { display: flex; gap: 10px; min-width: 0; }
     .btn {
       flex: 1 1 0;
@@ -415,7 +426,7 @@
       </div>
       <div class="cash-row">
         <span>實收 <button type="button" id="cash-trigger" class="cash-trigger" onclick="openKeypad()">$0</button></span>
-        <span>應收 <span id="total-price" class="total-amount">$0</span></span>
+        <span class="due-box">應收 <span id="total-price" class="total-amount">$0</span></span>
         <span>找零 <span id="change-amount" class="change-text">$0</span></span>
       </div>
       <div class="btn-group">
