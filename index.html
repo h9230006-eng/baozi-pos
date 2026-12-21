@@ -316,6 +316,36 @@
       calculateTotal();
     }
 
+    function buildGiftQuotas() {
+      const quotas = [];
+      const remainderItems = [];
+
+      // 1. 單品項滿 10 顆先取得該品項贈品額度（不被其他零頭拉低）
+      items.forEach(item => {
+        const count = state[item.id].fresh + state[item.id].clearance;
+        const singleGroups = Math.floor(count / 10);
+        const rem = count % 10;
+
+        for (let g = 0; g < singleGroups; g++) {
+          quotas.push({ maxPrice: item.freshPrice, preferredId: item.id });
+        }
+        for (let i = 0; i < rem; i++) {
+          remainderItems.push({ id: item.id, name: item.name, price: item.freshPrice });
+        }
+      });
+
+      // 2. 剩餘零頭再每 10 顆一組算最低價
+      const remGroups = Math.floor(remainderItems.length / 10);
+      for (let g = 0; g < remGroups; g++) {
+        const chunk = remainderItems.slice(g * 10, (g + 1) * 10);
+        const minPrice = Math.min(...chunk.map(i => i.price));
+        const defaultItem = items.find(it => it.freshPrice <= minPrice) || items[0];
+        quotas.push({ maxPrice: minPrice, preferredId: defaultItem.id });
+      }
+
+      return quotas;
+    }
+
     function calculateTotal() {
       let totalQty = 0, totalPrice = 0;
       items.forEach(item => {
@@ -328,62 +358,43 @@
       });
       document.getElementById('total-qty').innerText = totalQty;
       document.getElementById('total-price').innerText = `$${totalPrice}`;
-      const giftCount = Math.floor(totalQty / 10);
-      updateGiftSection(giftCount);
-      updateSummaryDetail(giftCount);
+      const quotas = buildGiftQuotas();
+      updateGiftSection(quotas);
+      updateSummaryDetail(quotas.length);
       calculateChange();
     }
 
-    function updateGiftSection(giftCount) {
+    function updateGiftSection(quotas) {
       const giftContainer = document.getElementById('gift-container');
       const giftSelects = document.getElementById('gift-selects');
+      const giftCount = quotas.length;
       document.getElementById('gift-count').innerText = giftCount;
 
       if (giftCount > 0) {
         giftContainer.style.display = 'block';
-        const allPurchasedItems = [];
-        items.forEach(item => {
-          const count = state[item.id].fresh + state[item.id].clearance;
-          for (let i = 0; i < count; i++) {
-            allPurchasedItems.push({ id: item.id, name: item.name, price: item.freshPrice });
-          }
+        selectedGifts = quotas.map((quota, i) => {
+          const allowed = items.filter(item => item.freshPrice <= quota.maxPrice);
+          const list = allowed.length > 0 ? allowed : items;
+          const prev = selectedGifts[i];
+          if (prev && list.some(it => it.id === prev)) return prev;
+          return list.some(it => it.id === quota.preferredId) ? quota.preferredId : list[0].id;
         });
 
-        const groupMaxPrices = [];
-        for (let g = 0; g < giftCount; g++) {
-          const chunk = allPurchasedItems.slice(g * 10, (g + 1) * 10);
-          groupMaxPrices.push(chunk.length > 0 ? Math.min(...chunk.map(i => i.price)) : 17);
-        }
-
-        if (selectedGifts.length < giftCount) {
-          for (let i = selectedGifts.length; i < giftCount; i++) {
-            const maxP = groupMaxPrices[i];
-            const defaultItem = items.find(it => it.freshPrice <= maxP) || items[0];
-            selectedGifts.push(defaultItem.id);
-          }
-        } else if (selectedGifts.length > giftCount) {
-          selectedGifts = selectedGifts.slice(0, giftCount);
-        }
-
         giftSelects.innerHTML = '';
-        for (let i = 0; i < giftCount; i++) {
-          const maxPrice = groupMaxPrices[i];
-          let allowedItems = items.filter(item => item.freshPrice <= maxPrice);
-          if (allowedItems.length === 0) allowedItems = items;
-          if (!allowedItems.some(it => it.id === selectedGifts[i])) {
-            selectedGifts[i] = allowedItems[0].id;
-          }
-          const options = allowedItems.map(item =>
+        quotas.forEach((quota, i) => {
+          const allowed = items.filter(item => item.freshPrice <= quota.maxPrice);
+          const list = allowed.length > 0 ? allowed : items;
+          const options = list.map(item =>
             `<option value="${item.id}" ${selectedGifts[i] === item.id ? 'selected' : ''}>${item.name} ($${item.freshPrice})</option>`
           ).join('');
           const div = document.createElement('div');
           div.className = 'gift-row';
           div.innerHTML = `
-            <label>贈品 ${i + 1}（限 $${maxPrice} 以下）：</label>
+            <label>贈品 ${i + 1}（限 $${quota.maxPrice} 以下）：</label>
             <select onchange="updateGiftSelection(${i}, this.value)">${options}</select>
           `;
           giftSelects.appendChild(div);
-        }
+        });
       } else {
         giftContainer.style.display = 'none';
         selectedGifts = [];
