@@ -210,6 +210,24 @@
       margin-bottom: 6px;
       flex-wrap: wrap;
     }
+    .history-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ticket-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--primary-color);
+      color: #ffffff;
+      font-size: var(--badge-font-size);
+      font-weight: 900;
+      line-height: 1.15;
+    }
     .history-time {
       font-size: var(--badge-font-size);
       font-weight: 900;
@@ -517,6 +535,7 @@
 
   <script>
     const STORAGE_KEY = 'baozi_pos_checkout_history_v1';
+    const TICKET_SEQ_KEY = 'baozi_pos_ticket_seq_v1';
 
     const items = [
       { id: 'item1', name: '原味', freshPrice: 17, clearancePrice: 15 },
@@ -547,6 +566,7 @@
     let draftCash = '';
     let toastTimer = null;
     let checkoutHistory = loadHistory();
+    let ticketSeq = loadTicketSeq();
 
     function loadHistory() {
       try {
@@ -562,6 +582,28 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(checkoutHistory));
       } catch (e) {}
+    }
+
+    function loadTicketSeq() {
+      try {
+        const saved = parseInt(localStorage.getItem(TICKET_SEQ_KEY), 10);
+        if (Number.isFinite(saved) && saved >= 0) return saved;
+      } catch (e) {}
+      const maxExisting = checkoutHistory.reduce((max, rec) => {
+        const n = parseInt(rec && rec.ticketNo, 10);
+        return Number.isFinite(n) && n > max ? n : max;
+      }, 0);
+      return maxExisting;
+    }
+
+    function saveTicketSeq() {
+      try {
+        localStorage.setItem(TICKET_SEQ_KEY, String(ticketSeq));
+      } catch (e) {}
+    }
+
+    function formatTicketNo(num) {
+      return `#${String(num).padStart(3, '0')}`;
     }
 
     function showToast(msg) {
@@ -821,11 +863,15 @@
         const changeText = rec.cash > 0
           ? (rec.change >= 0 ? `$${rec.change}` : `差$${Math.abs(rec.change)}`)
           : '$0';
+        const ticketText = rec.ticketNo ? formatTicketNo(rec.ticketNo) : '';
 
         return `
           <div class="history-item">
             <div class="history-top">
-              <span class="history-time">🕒 ${rec.time}</span>
+              <div class="history-meta">
+                ${ticketText ? `<span class="ticket-badge">🎫 ${ticketText}</span>` : ''}
+                <span class="history-time">🕒 ${rec.time}</span>
+              </div>
               <button type="button" class="btn-delete-record" onclick="deleteRecord('${rec.id}')">刪除</button>
             </div>
             <ul class="history-lines">${linesHtml}</ul>
@@ -840,6 +886,10 @@
 
     function deleteRecord(id) {
       checkoutHistory = checkoutHistory.filter(rec => rec.id !== id);
+      if (checkoutHistory.length === 0) {
+        ticketSeq = 0;
+        saveTicketSeq();
+      }
       saveHistory();
       renderHistory();
       showToast('已刪除該筆明細紀錄');
@@ -881,9 +931,12 @@
 
       const totalPrice = getTotalPrice();
       const change = cashAmount - totalPrice;
+      ticketSeq += 1;
+      saveTicketSeq();
 
       checkoutHistory.unshift({
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        ticketNo: ticketSeq,
         time: formatTimeNow(),
         lines,
         totalPrice,
@@ -893,7 +946,7 @@
 
       saveHistory();
       renderHistory();
-      showToast('已加入下方結帳紀錄！');
+      showToast(`已結帳，號碼牌 ${formatTicketNo(ticketSeq)}`);
       resetForm();
     }
 
