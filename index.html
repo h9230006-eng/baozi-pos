@@ -81,33 +81,40 @@
     .label-fresh { color: var(--fresh-color); }
     .label-clearance { color: var(--clearance-color); }
     select.qty-select {
+      appearance: none;
+      -webkit-appearance: none;
       font-size: var(--item-name-size);
+      line-height: 44px;
       height: 46px;
       min-height: 46px;
       max-height: 46px;
-      padding: 0 2px;
+      padding: 0 8px;
       border-radius: 8px;
       border: 2px solid #757575;
       background-color: #fafafa;
+      background-image: linear-gradient(45deg, transparent 50%, #555 50%), linear-gradient(135deg, #555 50%, transparent 50%);
+      background-position: calc(100% - 10px) 52%, calc(100% - 5px) 52%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
       text-align: center;
       text-align-last: center;
       font-weight: 900;
       color: #000000;
       width: 100%;
-      transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease, transform 0.12s ease;
+      transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
     }
     select.qty-select.has-value {
       font-size: clamp(1.65rem, 6.4vw, 2.05rem);
-      line-height: 1;
+      line-height: 42px;
       height: 46px;
       min-height: 46px;
       max-height: 46px;
-      padding: 0 2px;
+      padding: 0 8px;
       border: 3px solid var(--active-qty-color);
       background-color: var(--active-qty-bg);
+      background-image: linear-gradient(45deg, transparent 50%, var(--active-qty-color) 50%), linear-gradient(135deg, var(--active-qty-color) 50%, transparent 50%);
       color: var(--active-qty-color);
       font-weight: 900;
-      transform: scale(1.02);
       box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.25);
     }
 
