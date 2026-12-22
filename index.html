@@ -25,34 +25,34 @@
     body {
       background-color: var(--bg-color);
       color: var(--text-color);
-      padding-top: 8px;
+      padding-top: 4px;
       padding-bottom: 395px;
       user-select: none;
       font-size: var(--badge-font-size);
       font-weight: 900;
-      line-height: 1.35;
+      line-height: 1.2;
       -webkit-text-size-adjust: 100%;
     }
-    .container { width: 100%; max-width: 720px; margin: 0 auto; padding: 8px; }
+    .container { width: 100%; max-width: 720px; margin: 0 auto; padding: 4px; }
 
-    .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
-    .item-card {
-      background: var(--card-bg);
-      border-radius: 12px;
-      padding: 10px 8px 12px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    /* 改為單欄橫排緊湊清單，字體大小完全不變 */
+    .menu-grid {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      border: 2px solid #c7b8b0;
-      min-width: 0;
+      gap: 3px;
+      margin-bottom: 12px;
     }
-    .card-top {
+    .item-card {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 2px 6px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
       display: flex;
-      justify-content: space-between;
+      flex-direction: row;
       align-items: center;
+      justify-content: space-between;
       gap: 4px;
-      margin-bottom: 8px;
+      border: 1.5px solid #c7b8b0;
       min-width: 0;
     }
     .item-name {
@@ -64,48 +64,57 @@
       overflow: hidden;
       text-overflow: ellipsis;
       min-width: 0;
-    }
-    .item-subtotal {
-      font-size: var(--badge-font-size);
-      font-weight: 900;
-      color: var(--subtotal-color);
-      white-space: nowrap;
-      flex-shrink: 0;
+      line-height: 1.1;
     }
 
-    .card-selectors { display: flex; gap: 6px; align-items: stretch; min-width: 0; }
-    .selector-col { flex: 1 1 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .selector-label { font-size: var(--badge-font-size); font-weight: 900; text-align: center; white-space: nowrap; }
+    .card-selectors {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .selector-col {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 2px;
+    }
+    .selector-label {
+      font-size: var(--badge-font-size);
+      font-weight: 900;
+      white-space: nowrap;
+      line-height: 1;
+    }
     .label-fresh { color: var(--fresh-color); }
     .label-clearance { color: var(--clearance-color); }
     select.qty-select {
       font-size: var(--item-name-size);
-      height: 54px;
-      min-height: 54px;
-      max-height: 54px;
-      padding: 4px 2px;
-      border-radius: 9px;
+      width: 58px;
+      height: 36px;
+      min-height: 36px;
+      max-height: 36px;
+      padding: 0 2px;
+      border-radius: 7px;
       border: 2px solid #757575;
       background-color: #fafafa;
       text-align: center;
       text-align-last: center;
       font-weight: 900;
       color: #000000;
-      width: 100%;
       transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease, transform 0.12s ease;
     }
     select.qty-select.has-value {
-      font-size: clamp(1.65rem, 6.4vw, 2.05rem);
+      font-size: var(--card-item-name-size);
       line-height: 1;
-      height: 54px;
-      min-height: 54px;
-      max-height: 54px;
-      padding: 0 2px;
-      border: 3px solid var(--active-qty-color);
+      height: 36px;
+      min-height: 36px;
+      max-height: 36px;
+      padding: 0 1px;
+      border: 2.5px solid var(--active-qty-color);
       background-color: var(--active-qty-bg);
       color: var(--active-qty-color);
       font-weight: 900;
-      transform: scale(1.03);
+      transform: scale(1.04);
       box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.25);
     }
 
@@ -588,20 +597,15 @@
         const card = document.createElement('div');
         card.className = 'item-card';
         card.innerHTML = `
-          <div>
-            <div class="card-top">
-              <span class="item-name" title="${item.name}">${item.name}</span>
-              <span class="item-subtotal" id="subtext-${item.id}">$0</span>
+          <span class="item-name" title="${item.name}">${item.name}</span>
+          <div class="card-selectors">
+            <div class="selector-col">
+              <span class="selector-label label-fresh">今$${item.freshPrice}</span>
+              <select class="qty-select ${freshVal > 0 ? 'has-value' : ''}" id="fresh-${item.id}" onchange="updateQty('${item.id}', 'fresh', this.value)">${buildQtyOptions(freshVal)}</select>
             </div>
-            <div class="card-selectors">
-              <div class="selector-col">
-                <span class="selector-label label-fresh">今$${item.freshPrice}</span>
-                <select class="qty-select ${freshVal > 0 ? 'has-value' : ''}" id="fresh-${item.id}" onchange="updateQty('${item.id}', 'fresh', this.value)">${buildQtyOptions(freshVal)}</select>
-              </div>
-              <div class="selector-col">
-                <span class="selector-label label-clearance">昨$${item.clearancePrice}</span>
-                <select class="qty-select ${clearanceVal > 0 ? 'has-value' : ''}" id="clearance-${item.id}" onchange="updateQty('${item.id}', 'clearance', this.value)">${buildQtyOptions(clearanceVal)}</select>
-              </div>
+            <div class="selector-col">
+              <span class="selector-label label-clearance">昨$${item.clearancePrice}</span>
+              <select class="qty-select ${clearanceVal > 0 ? 'has-value' : ''}" id="clearance-${item.id}" onchange="updateQty('${item.id}', 'clearance', this.value)">${buildQtyOptions(clearanceVal)}</select>
             </div>
           </div>`;
         container.appendChild(card);
@@ -636,12 +640,6 @@
     }
 
     function calculateTotal() {
-      items.forEach(item => {
-        const freshQty = state[item.id].fresh;
-        const clearanceQty = state[item.id].clearance;
-        const subtotal = (freshQty * item.freshPrice) + (clearanceQty * item.clearancePrice);
-        document.getElementById(`subtext-${item.id}`).innerText = `$${subtotal}`;
-      });
       const totalPrice = getTotalPrice();
       document.getElementById('total-price').innerText = `$${totalPrice}`;
       const quotas = buildGiftQuotas();
